@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Water Distribution in Andhra Pradesh Village</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f8ff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #0d47a1;
+    }
+
+    .pipeline {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 40px;
+      margin: 40px 0;
+      flex-wrap: wrap;
+    }
+
+    .node {
+      width: 120px;
+      height: 120px;
+      background-color: #ffffff;
+      border: 3px solid #90caf9;
+      border-radius: 10px;
+      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      position: relative;
+      transition: background-color 0.3s ease;
+    }
+
+    .filled {
+      background-color: #4fc3f7;
+      color: white;
+    }
+
+    .arrow {
+      font-size: 32px;
+      color: #42a5f5;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      margin-top: 20px;
+      background-color: #0288d1;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #0277bd;
+    }
+
+    #status {
+      margin-top: 20px;
+      font-size: 18px;
+      color: green;
+      font-weight: bold;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      font-size: 14px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>💧 Water Distribution Through ILC – Andhra Pradesh Village</h1>
+
+<div class="pipeline" id="pipeline">
+  <div class="node filled" id="node0">Water Point</div>
+  <div class="arrow">➡️</div>
+  <div class="node" id="node1">ILC Device 1</div>
+  <div class="arrow">➡️</div>
+  <div class="node" id="node2">ILC Device 2</div>
+  <div class="arrow">➡️</div>
+  <div class="node" id="node3">Storage Tank</div>
+  <div class="arrow">➡️</div>
+  <div class="node" id="node4">Household 1</div>
+  <div class="arrow">➡️</div>
+  <div class="node" id="node5">Household 2</div>
+  <div class="arrow">➡️</div>
+  <div class="node" id="node6">Last Household</div>
+</div>
+
+<button onclick="nextStep()">Next Step ➡️</button>
+
+<div id="status">Starting water flow from Village Water Point...</div>
+
+<div class="footer-note">
+  🌿 Simulated model of rural water supply using ILC devices in Andhra Pradesh villages
+</div>
+
+<script>
+  let current = 0;
+
+  function nextStep() {
+    const nodes = document.querySelectorAll(".node");
+    if (current < nodes.length - 1) {
+      current++;
+      nodes[current].classList.add("filled");
+
+      let labels = [
+        "Water Point",
+        "ILC Device 1 engaged",
+        "ILC Device 2 engaged",
+        "Water stored in tank",
+        "Water sent to Household 1",
+        "Water sent to Household 2",
+        "✅ Water reached the Last Household"
+      ];
+
+      document.getElementById("status").textContent = labels[current];
+    } else {
+      document.getElementById("status").textContent = "🚰 Water distribution complete to all households!";
+    }
+  }
+</script>
+
+</body>
+</html>
